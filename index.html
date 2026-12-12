@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Y.I.G AI — Ultimate</title>
+<style>
+:root{--bg:#0d1220;--panel:#151d2e;--panel2:#1b263a;--text:#eef3ff;--muted:#9aa9c2;--accent:#7c9cff;--line:#29364d;--good:#55d6a1;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+body.light{--bg:#f4f6fb;--panel:#fff;--panel2:#edf1f8;--text:#172033;--muted:#66738b;--accent:#4268df;--line:#dce3ef}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 12px}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:white;border-color:transparent}button.danger{color:var(--danger)}input,textarea,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+.app{display:grid;grid-template-columns:275px 1fr;min-height:100vh}.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px}.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--accent)}.nav{display:grid;gap:6px}.nav button{text-align:right;background:transparent;border-color:transparent}.nav button.active{background:var(--panel2);border-color:var(--line)}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px}.main{min-width:0;display:flex;flex-direction:column;height:100vh}.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--panel)}.status{font-size:12px;color:var(--good)}.content{flex:1;overflow:auto;padding:22px;max-width:1150px;width:100%;margin:auto}.view{display:none}.view.active{display:block}.welcome{text-align:center;padding:8vh 15px 3vh}.welcome h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}.welcome p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.card h3{margin:0 0 8px}.chat-shell{display:flex;flex-direction:column;height:calc(100vh - 110px)}.messages{flex:1;overflow:auto;padding:12px 0;display:flex;flex-direction:column;gap:14px}.msg{max-width:88%;padding:13px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-start;background:var(--accent);color:white}.msg.assistant{align-self:flex-end;background:var(--panel);border:1px solid var(--line)}.msg small{display:block;color:var(--muted);margin-top:8px}.composer{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px}.composer textarea{resize:none;min-height:48px;max-height:140px;border:0;background:transparent;outline:none}.composer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.composer-row .spacer{flex:1}.attach-list{font-size:12px;color:var(--muted);padding:4px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.list{display:grid;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:12px}.item button{padding:5px 9px}.pill{font-size:11px;padding:3px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.codegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.codegrid textarea{min-height:180px;font-family:ui-monospace,monospace;direction:ltr;text-align:left}.preview{width:100%;height:280px;border:1px solid var(--line);background:white;border-radius:12px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:5}.modal.open{display:grid}.modalbox{max-width:650px;width:100%;max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.toast{position:fixed;bottom:20px;left:20px;background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:12px;display:none;z-index:10}.toast.show{display:block}.filetag{display:inline-flex;gap:6px;align-items:center;background:var(--panel2);padding:5px 8px;border-radius:8px;margin:3px;font-size:12px}.feature-num{color:var(--accent);font-weight:800;margin-left:5px}.small{font-size:12px}.notice{border-right:3px solid var(--accent);padding:10px 12px;background:var(--panel2);border-radius:8px;color:var(--muted);margin:12px 0}
+@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:4;inset:0 0 0 auto;width:280px;transform:translateX(110%);transition:.2s;box-shadow:0 0 0 100vmax #0007}.sidebar.open{transform:translateX(0)}.main{height:100dvh}.topbar{padding:0 12px}.content{padding:14px}.chat-shell{height:calc(100dvh - 95px)}.codegrid{grid-template-columns:1fr}.msg{max-width:95%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">Y.I.G <span>AI</span> <small class="pill">V5 ULTIMATE</small></div>
+  <button class="primary" id="newChat">＋ محادثة جديدة</button>
+  <nav class="nav" id="nav">
+    <button class="active" data-view="chat">💬 المحادثة</button>
+    <button data-view="history">🗂️ إدارة المحادثات</button>
+    <button data-view="studio">🎨 استوديو الإبداع</button>
+    <button data-view="voice">🎙️ الصوت والمحادثة الحية</button>
+    <button data-view="code">💻 البرمجة ومعاينة الأكواد</button>
+    <button data-view="tasks">⏰ المهام المجدولة</button>
+    <button data-view="memory">🧠 الذاكرة والتخصيص</button>
+    <button data-view="games">🎮 الألعاب</button>
+    <button data-view="files">📎 الملفات</button>
+    <button data-view="settings">⚙️ الإعدادات والأمان</button>
+    <button data-view="features">✦ قائمة الميزات الـ26</button>
+  </nav>
+  <div class="side-bottom">يعمل محليًا على جهازك — لا يوجد Backend<br><span id="modelSide">النموذج لم يتم تحميله</span></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="row" style="flex:0"><button id="menuBtn">☰</button><strong id="viewTitle">المحادثة</strong></div>
+  <div class="row" style="flex:0;gap:12px"><span class="status" id="status">● محلي</span><button id="settingsQuick">⚙</button></div>
+</header>
+<div class="content">
+<section class="view active" id="chatView">
+ <div class="chat-shell">
+  <div class="welcome" id="welcome"><h1>أهلاً بك في <span style="color:var(--accent)">Y.I.G AI</span></h1><p>مساعدك المحلي — اكتب سؤالك أو ارفع ملفًا للبدء.</p>
+   <div class="grid" style="max-width:760px;margin:25px auto;text-align:right">
+    <button class="card quick" data-prompt="اشرح لي مفهومًا صعبًا بطريقة بسيطة">📚 اشرح لي موضوعًا</button>
+    <button class="card quick" data-prompt="ساعدني في كتابة كود JavaScript مع شرحه">💻 ساعدني في البرمجة</button>
+    <button class="card quick" data-prompt="لخص النص التالي: ">📝 تلخيص نص</button>
+   </div>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="composer">
+   <div class="attach-list" id="attachList"></div>
+   <textarea id="prompt" placeholder="اكتب رسالتك هنا... (Enter للإرسال، Shift+Enter لسطر جديد)"></textarea>
+   <div class="composer-row">
+    <label><input type="file" id="filePicker" multiple hidden><button type="button" id="attachBtn">📎 إرفاق</button></label>
+    <button id="voiceBtn" title="إملاء صوتي">🎙</button><button id="webSearchBtn" title="بحث ويب عبر فتح صفحة بحث">🌐 بحث</button>
+    <select id="responseMode" style="width:auto"><option value="balanced">متوازن</option><option value="short">مختصر</option><option value="detailed">مفصل</option></select>
+    <span class="spacer"></span><button class="primary" id="sendBtn">إرسال ➤</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="historyView">
+ <div class="section-title"><h2>إدارة المحادثات</h2><button id="exportAll">تصدير الكل</button></div>
+ <input id="historySearch" placeholder="ابحث في المحادثات...">
+ <div class="toolbar"><button id="newFolder">＋ مجلد</button><button id="toggleArchived">عرض المؤرشفة</button><button id="temporaryChat">محادثة مؤقتة</button></div>
+ <div id="folders" class="toolbar"></div><div class="list" id="historyList"></div>
+</section>
+
+<section class="view" id="studioView">
+ <div class="section-title"><h2>استوديو الإبداع</h2><span class="pill">الميزة 1 و18</span></div>
+ <div class="grid">
+  <div class="card"><h3>مولّد أفكار الصور</h3><p class="muted small">إنشاء وصف احترافي للصورة. التوليد الفعلي يحتاج نموذج صور متخصصًا.</p><textarea id="imagePrompt" placeholder="صف الصورة التي تريدها..."></textarea><button class="primary" id="makeImagePrompt">تحسين الوصف</button><button id="copyImagePrompt">نسخ الوصف</button><div id="imageOutput"></div></div>
+  <div class="card"><h3>أدوات النص والصوت</h3><textarea id="studioText" placeholder="اكتب النص لتحويله إلى كلام..."></textarea><button id="studioSpeak">🔊 قراءة النص</button><button id="studioStop">إيقاف</button></div>
+  <div class="card"><h3>فلتر الردود</h3><select id="tone"><option>واضح ومباشر</option><option>مبسط للمبتدئين</option><option>أكاديمي</option><option>إبداعي</option></select><select id="length"><option>طول متوسط</option><option>مختصر جدًا</option><option>تفصيلي</option></select><p class="muted small">تُطبّق تفضيلات الأسلوب على الطلبات التالية.</p><button id="saveFilters">حفظ الفلاتر</button></div>
+ </div>
+ <div class="notice">لا تتضمن النسخة المحلية توليد صور/فيديو فعليًا أو تحرير وسائط بالذكاء الاصطناعي؛ يمكنك تجهيز الوصف وتشغيل القراءة الصوتية دون خادم.</div>
+</section>
+
+<section class="view" id="voiceView">
+ <h2>الصوت والمحادثة الحية</h2><div class="grid">
+  <div class="card"><h3>تحويل النص إلى كلام</h3><textarea id="ttsText" placeholder="اكتب ما تريد سماعه..."></textarea><div class="toolbar"><button class="primary" id="speak">▶ استمع</button><button id="stopSpeak">■ إيقاف</button></div></div>
+  <div class="card"><h3>الإملاء الصوتي</h3><p class="muted">استخدم ميكروفون المتصفح لتحويل كلامك إلى نص.</p><button class="primary" id="dictate">🎙 بدء الإملاء</button><div id="dictation" class="notice">بانتظار الإملاء...</div></div>
+ </div>
+ <div class="notice">المحادثة الصوتية المستمرة/المرئية تتطلب خدمات متخصصة. المتاح هنا هو الإملاء وتحويل النص إلى كلام حسب دعم المتصفح.</div>
+</section>
+
+<section class="view" id="codeView">
+ <div class="section-title"><h2>مختبر البرمجة</h2><span class="pill">تشغيل محلي داخل iframe معزول</span></div>
+ <div class="codegrid"><div><label>HTML</label><textarea id="htmlCode"><h1>مرحبًا من Y.I.G AI</h1><button onclick="document.querySelector('h1').textContent='تم التشغيل!'">جرّبني</button></textarea></div>
+ <div><label>CSS</label><textarea id="cssCode">body{font-family:Arial;text-align:center;padding:30px;color:#243}</textarea></div>
+ <div><label>JavaScript</label><textarea id="jsCode">console.log('YIG AI');</textarea></div>
+ <div class="card"><h3>أدوات المطور</h3><p class="muted small">شغّل HTML/CSS/JS في معاينة منفصلة.</p><button class="primary" id="runCode">▶ تشغيل</button><button id="downloadCode">تنزيل HTML</button></div></div>
+ <h3>المعاينة</h3><iframe class="preview" id="preview" sandbox="allow-scripts"></iframe>
+</section>
+
+<section class="view" id="tasksView">
+ <h2>المهام المجدولة</h2><div class="card"><div class="row"><input id="taskText" placeholder="اسم المهمة أو تذكير..."><input id="taskTime" type="datetime-local"></div><button class="primary" id="addTask">إضافة مهمة</button><p class="muted small">التنبيهات تعمل أثناء فتح الصفحة فقط؛ المتصفح لا يضمن تشغيلها بعد إغلاق التطبيق.</p></div><div class="list" id="taskList"></div>
+</section>
+
+<section class="view" id="memoryView">
+ <h2>الذاكرة والتخصيص</h2><div class="grid">
+  <div class="card"><h3>ملاحظات الذاكرة المحلية</h3><textarea id="memoryText" placeholder="أضف تفضيلات أو معلومات تريد حفظها على هذا الجهاز..."></textarea><button class="primary" id="saveMemory">حفظ محلي</button><button id="clearMemory">مسح الذاكرة</button></div>
+  <div class="card"><h3>التعلم والتحسين</h3><p class="muted">يمكن حفظ تفضيلاتك وسجل محادثاتك محليًا. لا يحدث تدريب تلقائي للنموذج أو تغيير لأوزانه.</p><label><input type="checkbox" id="useMemory" checked style="width:auto"> تضمين ملاحظات الذاكرة في سياق المحادثة</label></div>
+ </div>
+</section>
+
+<section class="view" id="gamesView">
+ <h2>الألعاب المصغرة</h2><div class="grid">
+  <div class="card"><h3>لعبة تخمين الرقم</h3><p>اختر رقمًا من 1 إلى 20.</p><input id="guess" type="number" min="1" max="20" placeholder="توقعك"><button class="primary" id="guessBtn">تحقق</button><p id="guessResult" class="muted"></p><button id="newGame">لعبة جديدة</button></div>
+  <div class="card"><h3>لعبة تحدي الحساب</h3><p id="mathQuestion">اضغط ابدأ.</p><input id="mathAnswer" type="number" placeholder="الإجابة"><button id="mathStart">ابدأ</button><button class="primary" id="mathCheck">تحقق</button><p id="mathResult"></p></div>
+ </div>
+</section>
+
+<section class="view" id="filesView">
+ <div class="section-title"><h2>مكتبة الملفات</h2><button id="clearFiles">مسح القائمة</button></div>
+ <p class="muted">الملفات المرفقة تُقرأ محليًا أثناء المحادثة ولا تُرفع إلى خادم.</p><div id="fileLibrary" class="list"></div>
+</section>
+
+<section class="view" id="settingsView">
+ <h2>الإعدادات والأمان</h2><div class="grid">
+  <div class="card"><h3>المظهر</h3><select id="theme"><option value="dark">داكن</option><option value="light">فاتح</option></select><label>لون الواجهة <input type="color" id="accent" value="#7c9cff"></label></div>
+  <div class="card"><h3>اللغة</h3><select id="language"><option value="ar">العربية</option><option value="en">English (واجهة جزئية)</option></select><p class="muted small">لغة رد المساعد تتبع لغة رسالتك.</p></div>
+  <div class="card"><h3>النموذج المحلي</h3><p class="muted small">Qwen2.5 0.5B — يعمل عبر WebGPU، وقد يحتاج تنزيل عدة مئات من MB أول مرة.</p><button class="primary" id="loadModel">تحميل/تجهيز الذكاء المحلي</button><button id="clearModel">إعادة ضبط حالة النموذج</button><p id="modelProgress" class="small muted">لم يبدأ التحميل.</p></div>
+  <div class="card"><h3>حماية محلية</h3><input id="pin" type="password" placeholder="رمز قفل اختياري (4 أرقام أو أكثر)"><button id="savePin">حفظ رمز القفل</button><button id="removePin">إزالة القفل</button><p class="muted small">قفل واجهة بسيط على الجهاز، وليس تشفيرًا للبيانات.</p></div>
+  <div class="card"><h3>النسخ الاحتياطي</h3><button id="backup">تنزيل نسخة احتياطية JSON</button><label><input type="file" id="restoreFile" accept=".json" hidden><button id="restoreBtn">استيراد نسخة</button></label></div>
+  <div class="card"><h3>الحسابات والتكاملات</h3><p class="muted small">تسجيل Google/Apple/Microsoft، المزامنة، الإضافات الخارجية ولوحة الإدارة تحتاج خادمًا أو مزودًا خارجيًا؛ غير مفعلة في نسخة بلا Backend.</p></div>
+ </div>
+</section>
+
+<section class="view" id="featuresView">
+ <h2>قائمة الميزات الـ26</h2><p class="muted">حالة التنفيذ الفعلية في نسخة الواجهة المحلية.</p><div class="list" id="featureList"></div>
+</section>
+</div></main></div>
+<div class="modal" id="lockModal"><div class="modalbox"><h2>التطبيق مقفل</h2><input id="unlockPin" type="password" placeholder="أدخل رمز القفل"><button class="primary" id="unlockBtn">فتح</button><p id="lockError" class="small" style="color:var(--danger)"></p></div></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const KEY='yig-v5-local';
+let state=JSON.parse(localStorage.getItem(KEY)||'{}');
+Object.assign(state,{chats:state.chats||[],folders:state.folders||[],tasks:state.tasks||[],files:state.files||[],memory:state.memory||'',archived:state.archived||false});
+let activeChat=null, attached=[], engine=null, enginePromise=null, tempChat=false, guessSecret=Math.ceil(Math.random()*20), mathExpected=null;
+const featureNames=[
+'استوديو إنشاء وتحرير الصور والفيديو والصوت','الصوت وتحويل الكلام إلى نص والعكس','البحث العميق والإجابات الموسعة','إعدادات الحساب وإدارة الملف الشخصي','اختصارات لوحة المفاتيح والإرسال','الثيمات والخلفيات وتخصيص الواجهة','سرعة الاستجابة وأوضاع الرد','الذاكرة والتعلم من التفضيلات','تسجيل الدخول عبر Google/Apple/Microsoft','رفع الصور والفيديو والصوت والملفات','اللغات والكتابة والتحليل','إدارة المحادثات والمجلدات والأرشفة والتصدير','المحادثات المؤقتة','المحادثة الصوتية الحية والمرئية','إدارة الإضافات Plugins','المهارات Skills القابلة لإعادة الاستخدام','جدولة المهام والتذكيرات','فلاتر الردود والمحتوى','مساعد البرمجة وشرح وتصحيح الأكواد','التفكير والذاكرة والسياق','التحسين الذاتي المستمر','الألعاب المصغرة','تغيير الألوان حسب التفضيل','إدارة المالك ولوحة الإدارة','الأمان والخصوصية','التواصل والدعم'
+];
+const statusByFeature=['جزئي: إعداد أوصاف فقط، دون توليد وسائط','يعمل حسب دعم المتصفح','جزئي: فتح محرك بحث خارجي، دون تلخيص ويب تلقائي','غير متاح بلا Backend','يعمل: Enter للإرسال وShift+Enter لسطر جديد','يعمل','يعمل: أطوال رد مختلفة','يعمل: ملاحظات محلية، دون تدريب النموذج','غير متاح بلا Backend','جزئي: ملفات نصية وصور للمعاينة؛ تحليل محدود','جزئي: العربية والإنجليزية في الواجهة، والرد حسب لغة السؤال','يعمل محليًا','يعمل محليًا','جزئي: إملاء وقراءة صوتية، لا مكالمة حية','غير متاح بلا Backend','غير متاح بلا نظام مهارات خارجي','يعمل أثناء فتح الصفحة فقط','يعمل: تفضيلات أسلوب الرد','يعمل: محرر ومعاينة محلية؛ مساعدة النموذج تتطلب WebGPU','يعمل: سياق المحادثة وملاحظات محلية','غير متاح كتدريب ذاتي؛ تحفظ التفضيلات فقط','يعمل: لعبتان محليتان','يعمل','غير متاح بلا Backend','جزئي: قفل واجهة محلي؛ ليس تشفيرًا','غير متاح بلا Backend'];
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3000)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(s){$('status').textContent='● '+s;$('modelSide').textContent=s}
+function switchView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v+'View').classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('viewTitle').textContent=document.querySelector(`#nav [data-view="${v}"]`)?.textContent||v;$('sidebar').classList.remove('open')}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b)switchView(b.dataset.view)});
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');$('settingsQuick').onclick=()=>switchView('settings');
+function newChat(temporary=false){activeChat={id:crypto.randomUUID(),title:'محادثة جديدة',messages:[],folder:'',archived:false,created:Date.now()};tempChat=temporary;renderMessages();switchView('chat');if(temporary)toast('بدأت محادثة مؤقتة؛ لن تُحفظ في السجل.')}
+$('newChat').onclick=()=>newChat();$('temporaryChat').onclick=()=>newChat(true);
+function saveActive(){if(!activeChat||tempChat)return;let i=state.chats.findIndex(c=>c.id===activeChat.id);if(i<0)state.chats.unshift(activeChat);else state.chats[i]=activeChat;persist();renderHistory()}
+function renderMessages(){let box=$('messages');box.replaceChildren();$('welcome').classList.toggle('hidden',!!activeChat?.messages?.length);(activeChat?.messages||[]).forEach(m=>addBubble(m.role,m.content,false));box.scrollTop=box.scrollHeight}
+function addBubble(role,content,save=true){$('welcome').classList.add('hidden');let el=document.createElement('div');el.className='msg '+role;el.textContent=content;if(role==='assistant'){let a=document.createElement('small');a.textContent='Y.I.G AI';el.append(a);el.title='انقر لنسخ الرد';el.onclick=()=>navigator.clipboard?.writeText(content).then(()=>toast('تم نسخ الرد'))} $('messages').append(el);$('messages').scrollTop=$('messages').scrollHeight}
+function renderHistory(){let list=$('historyList');list.replaceChildren();let q=$('historySearch').value.toLowerCase();state.chats.filter(c=>(!state.archived||c.archived)&&((c.title||'').toLowerCase().includes(q))).forEach(c=>{let row=document.createElement('div');row.className='item';let title=document.createElement('button');title.textContent=c.title||'محادثة';title.style.flex='1';title.onclick=()=>{activeChat=c;tempChat=false;renderMessages();switchView('chat')};let actions=document.createElement('span');actions.innerHTML=`<button data-act="rename">✎</button> <button data-act="archive">${c.archived?'↩':'▣'}</button> <button data-act="export">↓</button> <button class="danger" data-act="delete">×</button>`;actions.onclick=e=>{let a=e.target.dataset.act;if(!a)return;if(a==='rename'){let n=prompt('اسم المحادثة',c.title);if(n)c.title=n}else if(a==='archive')c.archived=!c.archived;else if(a==='delete'&&confirm('حذف المحادثة؟'))state.chats=state.chats.filter(x=>x.id!==c.id);else if(a==='export')download(JSON.stringify(c,null,2),'chat.json','application/json');persist();renderHistory()};row.append(title,actions);list.append(row)});renderFolders()}
+function renderFolders(){$('folders').replaceChildren();state.folders.forEach(f=>{let b=document.createElement('button');b.textContent='📁 '+f;b.onclick=()=>{let n=prompt('انقل المحادثة النشطة إلى المجلد: '+f);if(activeChat&&n!==null){activeChat.folder=f;saveActive()}};$('folders').append(b)})}
+$('historySearch').oninput=renderHistory;$('toggleArchived').onclick=()=>{state.archived=!state.archived;$('toggleArchived').textContent=state.archived?'عرض الكل':'عرض المؤرشفة';renderHistory()};$('newFolder').onclick=()=>{let f=prompt('اسم المجلد');if(f&&!state.folders.includes(f)){state.folders.push(f);persist();renderFolders()}};$('exportAll').onclick=()=>download(JSON.stringify(state.chats,null,2),'yig-chats.json','application/json');
+function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('attachBtn').onclick=()=>$('filePicker').click();$('filePicker').onchange=()=>{attached.push(...$('filePicker').files);renderAttach();renderFileLibrary();$('filePicker').value=''};
+function renderAttach(){$('attachList').textContent=attached.map(f=>f.name).join(' • ')}
+function renderFileLibrary(){$('fileLibrary').replaceChildren();state.files.forEach(f=>{let d=document.createElement('div');d.className='item';d.textContent=f.name+' — '+f.type+' — '+Math.round(f.size/1024)+' KB';$('fileLibrary').append(d)})}
+$('clearFiles').onclick=()=>{state.files=[];persist();renderFileLibrary()}
+async function fileContext(){let parts=[];for(let f of attached){state.files.unshift({name:f.name,type:f.type,size:f.size,added:Date.now()});if(f.type.startsWith('text/')||/\.(txt|md|csv|json|js|css|html|xml|py|log)$/i.test(f.name)){try{parts.push(`\n[محتوى الملف ${f.name}]\n${(await f.text()).slice(0,12000)}`)}catch{}}else if(f.type.startsWith('image/')){parts.push(`\n[تم إرفاق صورة باسم ${f.name}. النموذج النصي المحلي قد لا يستطيع تحليلها.]`)}else parts.push(`\n[ملف ${f.name} مرفق؛ استخراج محتواه غير مدعوم محليًا.]`)}persist();renderFileLibrary();attached=[];renderAttach();return parts.join('\n')}
+async function getEngine(){if(!navigator.gpu)throw Error('WebGPU غير مدعوم في هذا المتصفح أو الجهاز. استخدم Chrome/Edge حديثًا وجهازًا يدعم WebGPU.');if(!enginePromise){enginePromise=import('https://esm.run/@mlc-ai/web-llm').then(async m=>m.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>{$('modelProgress').textContent=p.text||'جاري تحميل النموذج...';setStatus('تحميل النموذج المحلي')}})).then(e=>(engine=e,setStatus('الذكاء المحلي جاهز'),e)).catch(e=>(enginePromise=null,engine=null,(()=>{throw e})()))}return enginePromise}
+$('loadModel').onclick=async()=>{try{await getEngine();toast('النموذج جاهز')}catch(e){$('modelProgress').textContent=e.message;toast(e.message)}};
+$('clearModel').onclick=()=>{engine=null;enginePromise=null;$('modelProgress').textContent='يمكن إعادة تحميل النموذج عند الحاجة.';setStatus('محلي')};
+function systemPrompt(){let t=$('tone')?.value||'واضح ومباشر',l=$('length')?.value||'طول متوسط';return `أنت Y.I.G AI، مساعد مفيد. أجب بلغة المستخدم. الأسلوب: ${t}. طول الإجابة: ${l}. كن صريحًا عند عدم المعرفة. ${state.memory&&$('useMemory')?.checked?'ملاحظات المستخدم المحلية: '+state.memory:''}`}
+async function send(){let text=$('prompt').value.trim();if(!text&&!attached.length)return;if(!activeChat)newChat();let context=await fileContext();let full=text+(context?'\n\nسياق الملفات:'+context:'');activeChat.messages.push({role:'user',content:text});if(activeChat.messages.length===1)activeChat.title=text.slice(0,55)||'ملفات مرفقة';addBubble('user',text+(context?'\n📎 تمت قراءة/إضافة سياق الملفات.':''));$('prompt').value='';$('sendBtn').disabled=true;let pending=document.createElement('div');pending.className='msg assistant';pending.textContent='جاري تجهيز النموذج المحلي...';$('messages').append(pending);try{let e=await getEngine();let hist=activeChat.messages.slice(-12).map(m=>({role:m.role,content:m.content}));let res=await e.chat.completions.create({messages:[{role:'system',content:systemPrompt()},...hist.slice(0,-1),{role:'user',content:full}],temperature:.65,max_tokens:$('responseMode').value==='short'?350:$('responseMode').value==='detailed'?1200:750});let answer=res.choices?.[0]?.message?.content?.trim()||'لم أتمكن من إنشاء رد.';pending.remove();addBubble('assistant',answer);activeChat.messages.push({role:'assistant',content:answer});saveActive()}catch(err){pending.textContent='تعذر إنشاء الرد: '+err.message;toast(err.message)}finally{$('sendBtn').disabled=false}}
+$('sendBtn').onclick=send;$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};document.querySelectorAll('.quick').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;send()});
+$('webSearchBtn').onclick=()=>{let q=$('prompt').value.trim();if(!q)return toast('اكتب موضوع البحث أولًا');window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');toast('تم فتح نتائج البحث في تبويب جديد؛ لا يتم جلبها أو تلخيصها تلقائيًا.')};
+function speak(t){if(!speechSynthesis)return toast('قراءة الصوت غير مدعومة');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.speak(u)}
+$('speak').onclick=()=>speak($('ttsText').value);$('studioSpeak').onclick=()=>speak($('studioText').value);$('stopSpeak').onclick=$('studioStop').onclick=()=>speechSynthesis.cancel();
+function dictate(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('الإملاء غير مدعوم؛ جرّب Chrome');let r=new R();r.lang='ar-EG';r.interimResults=true;r.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;$('dictation').textContent=s;$('prompt').value=s};r.onerror=()=>toast('تعذر الوصول إلى الميكروفون');r.start()}
+$('dictate').onclick=dictate;$('voiceBtn').onclick=dictate;
+$('makeImagePrompt').onclick=()=>{$('imageOutput').textContent='وصف محسّن: '+$('imagePrompt').value.trim()+'. تكوين بصري متوازن، إضاءة واضحة، تفاصيل عالية، جودة احترافية.'};$('copyImagePrompt').onclick=()=>navigator.clipboard?.writeText($('imageOutput').textContent).then(()=>toast('تم النسخ'));
+$('saveFilters').onclick=()=>{state.filters={tone:$('tone').value,length:$('length').value};persist();toast('تم حفظ تفضيلات الرد')};
+$('runCode').onclick=()=>{$('preview').srcdoc='<!doctype html><meta charset="utf-8"><style>'+ $('cssCode').value.replace(/<\/style/gi,'')+'</style>'+ $('htmlCode').value+'<script>'+ $('jsCode').value.replace(/<\/script/gi,'')+'<\/script>';toast('تم تشغيل المعاينة')};
+$('downloadCode').onclick=()=>download($('preview').srcdoc||'','yig-project.html','text/html');$('runCode').click();
+function renderTasks(){$('taskList').replaceChildren();state.tasks.forEach((t,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<span>${escapeHtml(t.text)} <span class="pill">${new Date(t.time).toLocaleString()}</span></span><button class="danger">حذف</button>`;d.querySelector('button').onclick=()=>{state.tasks.splice(i,1);persist();renderTasks()};$('taskList').append(d)})}
+$('addTask').onclick=()=>{let text=$('taskText').value.trim(),time=new Date($('taskTime').value).getTime();if(!text||!time||time<Date.now())return toast('أدخل اسمًا ووقتًا مستقبليًا صحيحًا');state.tasks.push({text,time,notified:false});persist();renderTasks();$('taskText').value='';toast('تمت إضافة المهمة')};
+setInterval(()=>{let changed=false;state.tasks.forEach(t=>{if(!t.notified&&t.time<=Date.now()){t.notified=true;changed=true;toast('تذكير: '+t.text);if('Notification'in window&&Notification.permission==='granted')new Notification('Y.I.G AI',{body:t.text})}});if(changed)persist()},5000);
+$('saveMemory').onclick=()=>{state.memory=$('memoryText').value;persist();toast('تم حفظ الذاكرة محليًا')};$('clearMemory').onclick=()=>{state.memory='';$('memoryText').value='';persist();toast('تم مسح الذاكرة')};
+$('guessBtn').onclick=()=>{let n=Number($('guess').value);$('guessResult').textContent=n===guessSecret?'أحسنت! إجابة صحيحة.':n<guessSecret?'جرّب رقمًا أكبر.':'جرّب رقمًا أصغر.'};$('newGame').onclick=()=>{guessSecret=Math.ceil(Math.random()*20);$('guessResult').textContent='بدأت لعبة جديدة.';$('guess').value=''};
+function newMath(){let a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20);mathExpected=a+b;$('mathQuestion').textContent=`${a} + ${b} = ؟`};$('mathStart').onclick=newMath;$('mathCheck').onclick=()=>{$('mathResult').textContent=Number($('mathAnswer').value)===mathExpected?'صحيح!':'حاول مرة أخرى.'};
+$('theme').onchange=()=>{document.body.classList.toggle('light',$('theme').value==='light');state.theme=$('theme').value;persist()};$('accent').oninput=()=>{document.documentElement.style.setProperty('--accent',$('accent').value);state.accent=$('accent').value;persist()};
+$('language').onchange=()=>{document.documentElement.lang=$('language').value;document.documentElement.dir=$('language').value==='ar'?'rtl':'ltr';toast('تم تغيير اتجاه/لغة الواجهة جزئيًا')};
+$('backup').onclick=()=>download(JSON.stringify(state,null,2),'yig-ai-backup.json','application/json');$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async()=>{try{let d=JSON.parse(await $('restoreFile').files[0].text());state={...state,...d};persist();location.reload()}catch{toast('ملف النسخة الاحتياطية غير صالح')}};
+$('savePin').onclick=()=>{let p=$('pin').value;if(p.length<4)return toast('اكتب 4 أحرف/أرقام على الأقل');state.pin=p;persist();toast('تم حفظ رمز القفل المحلي');$('lockModal').classList.add('open')};$('removePin').onclick=()=>{delete state.pin;persist();toast('تمت إزالة رمز القفل')};$('unlockBtn').onclick=()=>{if($('unlockPin').value===state.pin){$('lockModal').classList.remove('open');$('unlockPin').value='';$('lockError').textContent=''}else $('lockError').textContent='رمز غير صحيح'};
+function renderFeatures(){$('featureList').replaceChildren();featureNames.forEach((n,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<span><span class="feature-num">${i+1}.</span>${n}</span><span class="pill">${statusByFeature[i]}</span>`;$('featureList').append(d)})}
+function init(){if(state.theme){$('theme').value=state.theme;document.body.classList.toggle('light',state.theme==='light')}if(state.accent){$('accent').value=state.accent;document.documentElement.style.setProperty('--accent',state.accent)}if(state.filters){$('tone').value=state.filters.tone;$('length').value=state.filters.length} $('memoryText').value=state.memory||'';renderHistory();renderTasks();renderFileLibrary();renderFeatures();if(state.pin){$('lockModal').classList.add('open');$('unlockPin').focus()}}
+init();
+</script>
+</body></html>
